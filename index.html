@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Public School Result Card</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media print {
+      .no-print { display: none; }
+      .print-border { border: 2px solid black; }
+      .marks-display { display: block !important; }
+      .marks-input { display: none !important; }
+      .name-display { display: block !important; }
+      .name-input { display: none !important; }
+    }
+    .marks-display { display: none; }
+    .name-display { display: none; }
+  </style>
+</head>
+<body class="bg-gray-100 flex justify-center items-center min-h-screen">
+  <div class="w-full max-w-3xl bg-white p-8 rounded-lg shadow-lg print-border">
+    <!-- Header -->
+    <div class="text-center mb-6">
+      <h1 class="text-3xl font-bold text-blue-800">AI Public School</h1>
+      <h2 class="text-xl font-semibold text-gray-700">Result Card - Class 7th</h2>
+    </div>
+
+    <!-- Student Information -->
+    <div class="mb-6">
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-gray-600 font-medium">Student Name:</label>
+          <input id="studentName" type="text" class="w-full p-2 border rounded no-print name-input" placeholder="Enter Student Name">
+          <p id="studentNameDisplay" class="text-lg font-semibold name-display"></p>
+        </div>
+        <div>
+          <label class="block text-gray-600 font-medium">Father Name:</label>
+          <input id="fatherName" type="text" class="w-full p-2 border rounded no-print name-input" placeholder="Enter Father Name">
+          <p id="fatherNameDisplay" class="text-lg font-semibold name-display"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Marks Table -->
+    <table class="w-full border-collapse mb-6">
+      <thead>
+        <tr class="bg-blue-600 text-white">
+          <th class="border p-2">Subject</th>
+          <th class="border p-2">Total Marks</th>
+          <th class="border p-2">Obtained Marks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="border p-2">English</td>
+          <td class="border p-2 text-center">75</td>
+          <td class="border p-2 text-center">
+            <input id="englishMarks" type="number" max="75" min="0" class="w-full p-1 border rounded no-print marks-input" placeholder="0-75">
+            <span id="englishMarksDisplay" class="marks-display"></span>
+          </td>
+        </tr>
+        <tr>
+          <td class="border p-2">Urdu</td>
+          <td class="border p-2 text-center">75</td>
+          <td class="border p-2 text-center">
+            <input id="urduMarks" type="number" max="75" min="0" class="w-full p-1 border rounded no-print marks-input" placeholder="0-75">
+            <span id="urduMarksDisplay" class="marks-display"></span>
+          </td>
+        </tr>
+        <tr>
+          <td class="border p-2">Math</td>
+          <td class="border p-2 text-center">75</td>
+          <td class="border p-2 text-center">
+            <input id="mathMarks" type="number" max="75" min="0" class="w-full p-1 border rounded no-print marks-input" placeholder="0-75">
+            <span id="mathMarksDisplay" class="marks-display"></span>
+          </td>
+        </tr>
+        <tr>
+          <td class="border p-2">Science</td>
+          <td class="border p-2 text-center">75</td>
+          <td class="border p-2 text-center">
+            <input id="scienceMarks" type="number" max="75" min="0" class="w-full p-1 border rounded no-print marks-input" placeholder="0-75">
+            <span id="scienceMarksDisplay" class="marks-display"></span>
+          </td>
+        </tr>
+        <tr>
+          <td class="border p-2">Tarjumat ul Quran</td>
+          <td class="border p-2 text-center">75</td>
+          <td class="border p-2 text-center">
+            <input id="tarjumatMarks" type="number" max="75" min="0" class="w-full p-1 border rounded no-print marks-input" placeholder="0-75">
+            <span id="tarjumatMarksDisplay" class="marks-display"></span>
+          </td>
+        </tr>
+        <tr>
+          <td class="border p-2">Arabic</td>
+          <td class="border p-2 text-center">75</td>
+          <td class="border p-2 text-center">
+            <input id="arabicMarks" type="number" max="75" min="0" class="w-full p-1 border rounded no-print marks-input" placeholder="0-75">
+            <span id="arabicMarksDisplay" class="marks-display"></span>
+          </td>
+        </tr>
+        <tr class="font-bold">
+          <td class="border p-2">Total</td>
+          <td class="border p-2 text-center">450</td>
+          <td class="border p-2 text-center" id="totalObtained">0</td>
+        </tr>
+        <tr class="font-bold">
+          <td class="border p-2">Percentage</td>
+          <td class="border p-2 text-center" colspan="2" id="percentage">0%</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Signatures -->
+    <div class="grid grid-cols-2 gap-4 mb-6">
+      <div>
+        <label class="block text-gray-600 font-medium">Principal's Signature:</label>
+        <input id="principalSignature" type="text" class="w-full p-2 border rounded no-print name-input" placeholder="Enter Principal's Name">
+        <p id="principalSignatureDisplay" class="text-lg font-semibold name-display"></p>
+      </div>
+      <div>
+        <label class="block text-gray-600 font-medium">Teacher's Signature:</label>
+        <input id="teacherSignature" type="text" class="w-full p-2 border rounded no-print name-input" placeholder="Enter Teacher's Name">
+        <p id="teacherSignatureDisplay" class="text-lg font-semibold name-display"></p>
+      </div>
+    </div>
+
+    <!-- Print Button -->
+    <div class="text-center no-print">
+      <button onclick="window.print()" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Print Result Card</button>
+    </div>
+  </div>
+
+  <script>
+    function calculateTotalAndPercentage() {
+      const subjects = ['english', 'urdu', 'math', 'science', 'tarjumat', 'arabic'];
+      let totalObtained = 0;
+
+      subjects.forEach(subject => {
+        const marksInput = document.getElementById(`${subject}Marks`);
+        const marks = parseInt(marksInput.value) || 0;
+        if (marks > 75) {
+          alert(`Marks for ${subject.charAt(0).toUpperCase() + subject.slice(1)} cannot exceed 75.`);
+          marksInput.value = '';
+          document.getElementById(`${subject}MarksDisplay`).textContent = '0';
+          return;
+        }
+        document.getElementById(`${subject}MarksDisplay`).textContent = marks || '0';
+        totalObtained += marks;
+      });
+
+      document.getElementById('totalObtained').textContent = totalObtained;
+      const percentage = ((totalObtained / 450) * 100).toFixed(2);
+      document.getElementById('percentage').textContent = `${percentage}%`;
+    }
+
+    function updateNamesAndSignatures() {
+      const studentName = document.getElementById('studentName').value || '____________________';
+      const fatherName = document.getElementById('fatherName').value || '____________________';
+      const principalSignature = document.getElementById('principalSignature').value || '____________________';
+      const teacherSignature = document.getElementById('teacherSignature').value || '____________________';
+
+      document.getElementById('studentNameDisplay').textContent = studentName;
+      document.getElementById('fatherNameDisplay').textContent = fatherName;
+      document.getElementById('principalSignatureDisplay').textContent = principalSignature;
+      document.getElementById('teacherSignatureDisplay').textContent = teacherSignature;
+    }
+
+    // Add event listeners for real-time marks updates
+    const subjects = ['english', 'urdu', 'math', 'science', 'tarjumat', 'arabic'];
+    subjects.forEach(subject => {
+      document.getElementById(`${subject}Marks`).addEventListener('input', calculateTotalAndPercentage);
+    });
+
+    // Add event listeners for name and signature updates
+    document.getElementById('studentName').addEventListener('input', updateNamesAndSignatures);
+    document.getElementById('fatherName').addEventListener('input', updateNamesAndSignatures);
+    document.getElementById('principalSignature').addEventListener('input', updateNamesAndSignatures);
+    document.getElementById('teacherSignature').addEventListener('input', updateNamesAndSignatures);
+
+    // Initialize to ensure marks and names are set correctly on load
+    calculateTotalAndPercentage();
+    updateNamesAndSignatures();
+  </script>
+</body>
+</html>
